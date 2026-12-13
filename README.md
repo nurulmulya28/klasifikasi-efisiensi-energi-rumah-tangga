@@ -1,21 +1,21 @@
 # Klasifikasi Efisiensi Energi Rumah Tangga (UAS Kecerdasan Buatan)
 
 Mata kuliah Kecerdasan Buatan (EEA63032), Proyek Final (UAS).
-Nama: [ISI NAMA] | NIM: [ISI NIM]
+Nama: Nurul Mulya Azahra | NIM: E1E125095
 
 Judul proyek: Sistem Cerdas Klasifikasi Efisiensi Energi Rumah Tangga Menggunakan HistGradientBoosting dan Explainable Boosting Machine serta Certainty Factor.
 
 ## 1. Masalah
-Penghuni rumah jarang tahu apakah pemakaian listrik rumahnya tergolong hemat atau boros, dan jarang tahu tindakan apa yang bisa menurunkannya. Proyek ini membangun sistem yang menerima kondisi rumah (suhu, penggunaan AC dan lampu, jumlah penghuni, dan lainnya), mengklasifikasikannya ke kelas Efisien, Sedang, atau Boros, lalu memberi rekomendasi tindakan beserta tingkat keyakinannya. Pengguna sasarannya adalah penghuni rumah tangga. [ISI: sesuaikan paragraf ini dengan rumusan masalah yang sudah disetujui dosen]
+Penghuni rumah jarang tahu apakah pemakaian listrik rumahnya tergolong hemat atau boros, dan jarang tahu tindakan apa yang bisa menurunkannya. Proyek ini membangun sistem yang menerima kondisi rumah (suhu, penggunaan AC dan lampu, jumlah penghuni, dan lainnya), mengklasifikasikannya ke kelas Efisien, Sedang, atau Boros, lalu memberi rekomendasi tindakan beserta tingkat keyakinannya. Pengguna sasarannya adalah penghuni rumah tangga. Data yang dibutuhkan adalah data pemakaian energi per jam beserta kondisi rumah, dan penelitian ini memakai dataset sintetis publik sebagai prototipe.
 
 ## 2. Sistem
 | No | Komponen | Isi | Lokasi |
 |----|----------|-----|--------|
 | 1 | Analisis masalah | Bagian 1 README ini dan paper | `Paper_UAS_KB_Efisiensi_Energi.docx` |
-| 2 | Model machine learning | HistGradientBoosting dan Explainable Boosting Machine, dibandingkan dengan validasi silang lima lipat | `ProjekUAS_Efisiensi_Energi.ipynb` |
+| 2 | Model machine learning | HistGradientBoosting dan Explainable Boosting Machine, dibandingkan dengan validasi silang lima lipat | `Projek_UAS_Efisiensi_Energi.ipynb` |
 | 3 | Komponen AI klasik | 16 aturan IF-THEN (6 aturan fakta antara dan 10 aturan rekomendasi), forward chaining, Certainty Factor | `ProjekUAS_Efisiensi_Energi.ipynb`, `rules.json`, `app.py` |
 | 4 | Etika dan keberlanjutan | Privasi, keadilan antarkelompok, transparansi, SDGs 7 dan 13 | paper bagian 3.6 |
-| 5 | Aplikasi sederhana | Gradio, tautan: [ISI SETELAH DEPLOY] | `app.py` |
+| 5 | Aplikasi sederhana | Gradio, tautan: https://nurulmulya28-efisiensi-energi.static.hf.space | `app.py` |
 
 Alur sistem: data, pra-pemrosesan dan pelabelan, pembagian data dan validasi silang, pemodelan, mesin aturan, rekomendasi, antarmuka. Diagram lengkap ada di paper (Gambar 1).
 
