@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn
+interpret
+openpyxl
+matplotlib
+joblib
+gradio

@@ -1,0 +1,311 @@
+{
+ "rules": [
+  {
+   "id": "FA1",
+   "tipe": "FA",
+   "if": [
+    [
+     "Temperature",
+     ">=",
+     27
+    ]
+   ],
+   "then": "SuhuTinggi",
+   "cf": 1.0,
+   "ket": "Suhu >= 27 C dianggap tinggi",
+   "sumber": "[ISI: standar/literatur ambang suhu]"
+  },
+  {
+   "id": "FA2",
+   "tipe": "FA",
+   "if": [
+    [
+     "Temperature",
+     "<",
+     23
+    ]
+   ],
+   "then": "SuhuRendah",
+   "cf": 1.0,
+   "ket": "Suhu < 23 C dianggap rendah",
+   "sumber": "[ISI: standar/literatur ambang suhu]"
+  },
+  {
+   "id": "FA3",
+   "tipe": "FA",
+   "if": [
+    [
+     "Occupancy",
+     ">=",
+     7
+    ]
+   ],
+   "then": "PenghuniBanyak",
+   "cf": 1.0,
+   "ket": "Penghuni >= 7 dianggap banyak",
+   "sumber": "[ISI: dasar penentuan ambang]"
+  },
+  {
+   "id": "FA4",
+   "tipe": "FA",
+   "if": [
+    [
+     "Occupancy",
+     "<=",
+     2
+    ]
+   ],
+   "then": "PenghuniSedikit",
+   "cf": 1.0,
+   "ket": "Penghuni <= 2 dianggap sedikit",
+   "sumber": "[ISI: dasar penentuan ambang]"
+  },
+  {
+   "id": "FA5",
+   "tipe": "FA",
+   "if": [
+    [
+     "RenewableEnergy",
+     ">=",
+     20
+    ]
+   ],
+   "then": "EnergiTerbarukanTinggi",
+   "cf": 1.0,
+   "ket": "Energi terbarukan >= 20 dianggap tinggi",
+   "sumber": "[ISI: dasar penentuan ambang]"
+  },
+  {
+   "id": "FA6",
+   "tipe": "FA",
+   "if": [
+    [
+     "HVAC",
+     "==",
+     1
+    ],
+    [
+     "FAKTA",
+     "SuhuRendah"
+    ]
+   ],
+   "then": "PendinginanBerlebih",
+   "cf": 0.9,
+   "ket": "AC menyala padahal suhu sudah rendah",
+   "sumber": "[ISI: rujukan penghematan energi AC]"
+  },
+  {
+   "id": "R1",
+   "tipe": "R",
+   "if": [
+    [
+     "FAKTA",
+     "Pred_Boros"
+    ],
+    [
+     "HVAC",
+     "==",
+     1
+    ],
+    [
+     "FAKTA",
+     "SuhuTinggi"
+    ]
+   ],
+   "then": "Rek_AturSuhuAC",
+   "cf": 0.8,
+   "ket": "Boros + AC menyala + suhu tinggi",
+   "sumber": "[ISI: rujukan]"
+  },
+  {
+   "id": "R2",
+   "tipe": "R",
+   "if": [
+    [
+     "FAKTA",
+     "Pred_Boros"
+    ],
+    [
+     "Lighting",
+     "==",
+     1
+    ],
+    [
+     "FAKTA",
+     "PenghuniSedikit"
+    ]
+   ],
+   "then": "Rek_MatikanLampu",
+   "cf": 0.8,
+   "ket": "Boros + lampu menyala + penghuni sedikit",
+   "sumber": "[ISI: rujukan]"
+  },
+  {
+   "id": "R3",
+   "tipe": "R",
+   "if": [
+    [
+     "FAKTA",
+     "PendinginanBerlebih"
+    ]
+   ],
+   "then": "Rek_KurangiAC",
+   "cf": 0.9,
+   "ket": "AC berlebih pada suhu rendah",
+   "sumber": "[ISI: rujukan]"
+  },
+  {
+   "id": "R4",
+   "tipe": "R",
+   "if": [
+    [
+     "FAKTA",
+     "Pred_Boros"
+    ],
+    [
+     "FAKTA",
+     "PenghuniBanyak"
+    ],
+    [
+     "HVAC",
+     "==",
+     1
+    ]
+   ],
+   "then": "Rek_OptimalkanVentilasi",
+   "cf": 0.6,
+   "ket": "Boros + penghuni banyak + AC menyala",
+   "sumber": "[ISI: rujukan]"
+  },
+  {
+   "id": "R5",
+   "tipe": "R",
+   "if": [
+    [
+     "FAKTA",
+     "Pred_Boros"
+    ],
+    [
+     "FAKTA",
+     "EnergiTerbarukanTinggi"
+    ]
+   ],
+   "then": "Rek_GeserBebanKeEnergiTerbarukan",
+   "cf": 0.5,
+   "ket": "Boros saat energi terbarukan tinggi",
+   "sumber": "[ISI: rujukan]"
+  },
+  {
+   "id": "R6",
+   "tipe": "R",
+   "if": [
+    [
+     "FAKTA",
+     "Pred_Sedang"
+    ],
+    [
+     "HVAC",
+     "==",
+     1
+    ]
+   ],
+   "then": "Rek_PantauAC",
+   "cf": 0.6,
+   "ket": "Konsumsi sedang + AC menyala",
+   "sumber": "[ISI: rujukan]"
+  },
+  {
+   "id": "R7",
+   "tipe": "R",
+   "if": [
+    [
+     "FAKTA",
+     "Pred_Efisien"
+    ]
+   ],
+   "then": "Rek_PertahankanPola",
+   "cf": 0.9,
+   "ket": "Sudah efisien",
+   "sumber": "[ISI: rujukan]"
+  },
+  {
+   "id": "R8",
+   "tipe": "R",
+   "if": [
+    [
+     "FAKTA",
+     "Pred_Boros"
+    ],
+    [
+     "FAKTA",
+     "PenghuniBanyak"
+    ],
+    [
+     "HVAC",
+     "==",
+     1
+    ]
+   ],
+   "then": "Rek_AturSuhuAC",
+   "cf": 0.6,
+   "ket": "Boros + penghuni banyak + AC (bertemu R1: CF digabung)",
+   "sumber": "[ISI: rujukan]"
+  },
+  {
+   "id": "R9",
+   "tipe": "R",
+   "if": [
+    [
+     "FAKTA",
+     "Pred_Boros"
+    ]
+   ],
+   "then": "Rek_PeriksaPemakaian",
+   "cf": 0.5,
+   "ket": "Aturan umum: Boros",
+   "sumber": "[ISI: rujukan]"
+  },
+  {
+   "id": "R10",
+   "tipe": "R",
+   "if": [
+    [
+     "FAKTA",
+     "Pred_Sedang"
+    ]
+   ],
+   "then": "Rek_PantauPemakaian",
+   "cf": 0.5,
+   "ket": "Aturan umum: Sedang",
+   "sumber": "[ISI: rujukan]"
+  }
+ ],
+ "ambang": 0.2,
+ "teks_rekomendasi": {
+  "Rek_AturSuhuAC": "Naikkan setelan suhu AC secara bertahap atau kurangi jam pemakaian AC",
+  "Rek_MatikanLampu": "Matikan lampu di ruangan yang sedikit penghuninya",
+  "Rek_KurangiAC": "Suhu ruangan sudah rendah: matikan AC atau naikkan setelannya",
+  "Rek_OptimalkanVentilasi": "Manfaatkan ventilasi alami atau kipas untuk mengurangi beban AC",
+  "Rek_GeserBebanKeEnergiTerbarukan": "Geser pemakaian alat berdaya besar ke saat produksi energi terbarukan tinggi",
+  "Rek_PantauAC": "Pantau pemakaian AC; konsumsi berada di tingkat sedang",
+  "Rek_PertahankanPola": "Pola pemakaian sudah efisien; pertahankan",
+  "Rek_PeriksaPemakaian": "Periksa perangkat berdaya besar dan kebiasaan pemakaian listrik",
+  "Rek_PantauPemakaian": "Pantau pemakaian listrik; belum perlu tindakan besar"
+ },
+ "fitur": [
+  "Temperature",
+  "Humidity",
+  "SquareFootage",
+  "Occupancy",
+  "RenewableEnergy",
+  "HVAC",
+  "Lighting",
+  "Hour",
+  "IsWeekend"
+ ],
+ "label_map": {
+  "0": "Efisien",
+  "1": "Sedang",
+  "2": "Boros"
+ }
+}
